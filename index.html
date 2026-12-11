@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Vault Breaker" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-dasharray='8 5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='%2338bdf8'%3E%3F%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%230F172A'/%3E%3Cpath%20d='M%2042.07%2015.89%20A%2019%2019%200%201%201%2021.93%2015.89'%20fill='none'%20stroke='%23F8FAFC'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M%2024.64%2040.17%20A%2011%2011%200%201%201%2039.36%2040.17'%20fill='none'%20stroke='%23E2E8F0'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Ccircle%20cx='32'%20cy='13'%20r='2.6'%20fill='%2310B981'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Vault Breaker — Apex Edition</title>
   <style>
     :root {
@@ -30,7 +30,7 @@
       --accent-hover: #7dd3fc;
       --accent-text: #07101d;
       --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-border: rgba(56, 189, 248, 0.4);
+      --accent-border: rgba(56, 189, 248, 0.42);
       --secondary-btn: rgba(51, 65, 85, 0.85);
       --secondary-btn-hover: rgba(71, 85, 105, 0.95);
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -144,25 +144,29 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 530px;
+      max-width: 520px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 18px 18px 14px;
+      padding: 20px 18px 18px;
       box-shadow: var(--shadow);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
 
-    /* Top Header */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Bar */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .rank-chip {
@@ -174,9 +178,29 @@
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       letter-spacing: 0.03em;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .top-actions {
@@ -205,7 +229,7 @@
       color: var(--text);
     }
 
-    /* Navigation Tabs */
+    /* Navigation Tabs (shown on Home/Profile/Guide) */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -214,7 +238,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .nav-btn {
@@ -240,11 +264,259 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    .hidden {
-      display: none !important;
+    /* ==================== HOME LOBBY SCREEN ==================== */
+    .lobby-hero {
+      text-align: center;
+      margin-bottom: 16px;
     }
 
-    /* Hero + Vault Dial */
+    .lobby-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 18px;
+      background: var(--surface-bg);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px var(--accent-soft);
+    }
+
+    .lobby-hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .lobby-hero p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .mode-card.full-span {
+      grid-column: span 2;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .mode-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .mode-icon {
+      font-size: 1.3rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-card.active .mode-icon {
+      border-color: var(--accent-border);
+    }
+
+    .mode-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mode-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mode-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Mode Settings Box on Home Screen */
+    .settings-box {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .opt-pill {
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .opt-pill:hover {
+      color: var(--text);
+      border-color: var(--accent-border);
+    }
+
+    .opt-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mod-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mod-card {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .mod-card.rush-on {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.55);
+      color: #fb923c;
+    }
+
+    .mod-card.chaos-on {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(168, 85, 247, 0.55);
+      color: #c084fc;
+    }
+
+    .mod-status {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .bot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .info-note strong {
+      color: var(--text);
+    }
+
+    .lobby-error {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #f87171;
+    }
+
+    .start-cta {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101c;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 26px var(--accent-soft);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .start-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .start-cta:active {
+      transform: scale(0.99);
+    }
+
+    /* ==================== GAME PLAYING SCREEN ==================== */
+    .mode-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     .hero-row {
       display: flex;
       align-items: center;
@@ -333,8 +605,8 @@
       min-width: 0;
     }
 
-    h1 {
-      font-size: 1.4rem;
+    .hero-text h2 {
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 3px;
@@ -346,126 +618,11 @@
       line-height: 1.4;
     }
 
-    /* Mode Selector */
-    .mode-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      margin-bottom: 10px;
-      background: var(--surface-bg);
-      padding: 4px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-    }
-
-    .mode-btn {
-      padding: 7px 3px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.2s ease;
-    }
-
-    .mode-sub {
-      font-size: 0.6rem;
-      font-weight: 500;
-      opacity: 0.8;
-    }
-
-    .mode-btn:hover {
-      color: var(--text);
-    }
-
-    .mode-btn.active {
-      background: var(--card-bg);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-
-    /* Sub-options */
-    .sub-options {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .diff-pills {
-      display: flex;
-      gap: 4px;
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .mini-pill {
-      flex: 1;
-      padding: 6px 5px;
-      font-size: 0.71rem;
-      font-weight: 600;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-bg);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .mini-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .mod-toggles {
-      display: flex;
-      gap: 5px;
-    }
-
-    .mod-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-bg);
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .mod-btn.rush-on {
-      background: rgba(249, 115, 22, 0.16);
-      border-color: rgba(249, 115, 22, 0.5);
-      color: #fb923c;
-    }
-
-    .mod-btn.chaos-on {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: rgba(168, 85, 247, 0.5);
-      color: #c084fc;
-    }
-
-    /* Stats Row */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     .stat-pill {
@@ -496,7 +653,6 @@
       color: #f87171;
     }
 
-    /* Interactive Dial Slider */
     .slider-box {
       background: var(--surface-bg);
       border: 1px solid var(--border);
@@ -517,7 +673,7 @@
     .slider-live {
       font-weight: 800;
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
 
     input[type="range"] {
@@ -527,28 +683,6 @@
       height: 6px;
     }
 
-    /* Setup Box */
-    .setup-box {
-      background: var(--surface-bg);
-      border: 1px dashed var(--accent-border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
-    .setup-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .setup-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    /* Input Controls */
     .controls {
       display: flex;
       gap: 6px;
@@ -639,9 +773,8 @@
       cursor: not-allowed;
     }
 
-    /* Feedback Banner */
     .feedback {
-      min-height: 44px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -697,7 +830,6 @@
       color: #6ee7b7;
     }
 
-    /* Coach Card */
     .coach-card {
       margin-top: 10px;
       text-align: left;
@@ -740,7 +872,6 @@
       line-height: 1.35;
     }
 
-    /* Meters */
     .meters-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -809,9 +940,8 @@
       transition: width 0.35s ease, background-color 0.35s ease;
     }
 
-    /* History */
     .history-section {
-      margin-top: 9px;
+      margin-top: 10px;
       text-align: left;
       background: var(--surface-bg);
       border: 1px solid var(--border);
@@ -867,11 +997,10 @@
       color: #10b981;
     }
 
-    /* Action Row */
     .action-row {
       display: flex;
       gap: 8px;
-      margin-top: 11px;
+      margin-top: 12px;
     }
 
     .secondary-btn {
@@ -918,76 +1047,294 @@
       color: var(--accent-text);
     }
 
-    /* Profile View */
-    .profile-card {
-      background: var(--surface-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
+    /* Profile & Guide Views */
+    .player-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 10%, var(--accent-soft), transparent 55%),
+        var(--surface-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 11px;
       text-align: left;
     }
 
-    .profile-top {
+    .player-hero-top {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 12px;
     }
 
-    .profile-rank {
-      font-size: 1.05rem;
+    .avatar-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(52, 211, 153, 0.16));
+      border: 2px solid var(--accent);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px var(--accent-soft);
+    }
+
+    .avatar-edit-dot {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      font-size: 0.62rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .player-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-mini-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .name-edit-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .name-edit-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--card-bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .player-rank-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .rank-tag {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .avatar-picker {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .avatar-opt {
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--surface-bg);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .avatar-opt:hover,
+    .avatar-opt.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.06);
+    }
+
+    .xp-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .xp-row strong {
+      color: var(--accent);
+    }
+
+    .profile-stats-wrap {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .winrate-card {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .winrate-ring-box {
+      position: relative;
+      width: 68px;
+      height: 68px;
+    }
+
+    .winrate-ring-box svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .winrate-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
     }
 
-    .profile-xp {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent);
+    .career-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
     }
 
-    .career-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
+    .profile-card {
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 11px;
+      text-align: left;
     }
 
     .badges-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
     }
 
     .ach-badge {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 7px 4px;
-      border-radius: 10px;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card-bg);
-      opacity: 0.38;
-      text-align: center;
+      opacity: 0.52;
+      text-align: left;
       transition: all 0.25s ease;
     }
 
     .ach-badge.unlocked {
       opacity: 1;
-      border-color: rgba(52, 211, 153, 0.5);
-      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.52);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(56, 189, 248, 0.08));
     }
 
     .ach-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface-bg);
+      border: 1px solid var(--border);
       font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ach-badge.unlocked .ach-icon {
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+
+    .ach-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .ach-name {
-      font-size: 0.65rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       color: var(--text);
+    }
+
+    .ach-desc {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 1px;
     }
 
     .hof-list {
@@ -1000,11 +1347,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.77rem;
-      padding: 6px 9px;
-      border-radius: 8px;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 9px;
       background: var(--card-bg);
       border: 1px solid var(--border);
+    }
+
+    .hof-row.top-1 {
+      border-color: rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.08);
     }
 
     .hof-rank {
@@ -1015,7 +1367,7 @@
 
     .hof-mode {
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .hof-score {
@@ -1036,7 +1388,24 @@
       color: #f87171;
     }
 
-    /* Guide View */
+    .profile-share-btn {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .profile-share-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
     .guide-list {
       display: flex;
       flex-direction: column;
@@ -1064,9 +1433,12 @@
       line-height: 1.4;
     }
 
-    @media (max-width: 480px) {
-      .mode-bar {
-        grid-template-columns: repeat(3, 1fr);
+    @media (max-width: 460px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-card.full-span {
+        grid-column: span 1;
       }
       .meters-grid {
         grid-template-columns: 1fr;
@@ -1078,9 +1450,14 @@
       .lifeline-btn {
         flex: 1;
       }
-      .badges-grid,
-      .career-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .profile-stats-wrap {
+        grid-template-columns: 1fr;
+      }
+      .badges-grid {
+        grid-template-columns: 1fr;
+      }
+      .avatar-picker {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
   </style>
@@ -1089,8 +1466,15 @@
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <main class="app-shell">
+    <!-- TOP BAR -->
     <div class="top-bar">
-      <span id="rankChip" class="rank-chip">Lv.1 · Rookie</span>
+      <div id="homeTopLeft">
+        <span id="rankChip" class="rank-chip">Lv.1 · Rookie</span>
+      </div>
+      <div id="gameTopLeft" class="hidden" style="display:flex;align-items:center;gap:8px;">
+        <button id="backToLobbyBtn" class="back-btn" type="button">← Menu</button>
+        <span id="activeModePill" class="mode-badge-pill">Classic · 1–100</span>
+      </div>
       <div class="top-actions">
         <button id="themeBtn" class="pill-btn" type="button" aria-label="Switch theme">
           <span id="themeIcon">🌙</span>
@@ -1103,14 +1487,132 @@
       </div>
     </div>
 
-    <nav class="nav-tabs" role="tablist" aria-label="Main views">
-      <button type="button" class="nav-btn active" data-view="play" role="tab" aria-selected="true">🎮 Play</button>
+    <!-- LOBBY NAV TABS (hidden while playing a game) -->
+    <nav id="lobbyNav" class="nav-tabs" role="tablist" aria-label="Main views">
+      <button type="button" class="nav-btn active" data-view="home" role="tab" aria-selected="true">🏠 Modes</button>
       <button type="button" class="nav-btn" data-view="profile" role="tab" aria-selected="false">🏆 Profile</button>
       <button type="button" class="nav-btn" data-view="guide" role="tab" aria-selected="false">📖 Guide</button>
     </nav>
 
-    <!-- PLAY VIEW -->
-    <section id="view-play">
+    <!-- ==================== 1. HOME / SETUP INTERFACE ==================== -->
+    <section id="view-home">
+      <div class="lobby-hero">
+        <div class="lobby-emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 100 100">
+            <path d="M 68.02 21.17 A 34 34 0 1 1 31.98 21.17" fill="none" stroke="var(--text)" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M 36.62 64.86 A 20 20 0 1 1 63.38 64.86" fill="none" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round" opacity="0.9" />
+            <circle cx="50" cy="16" r="4.8" fill="#10b981" />
+          </svg>
+        </div>
+        <h1>Vault Breaker</h1>
+        <p>Pick your mode &amp; settings, then step into the vault.</p>
+      </div>
+
+      <div class="section-label">1. Choose Game Mode</div>
+      <div class="mode-grid" role="radiogroup" aria-label="Game modes">
+        <button type="button" class="mode-card active" data-mode="classic">
+          <span class="mode-icon">🔐</span>
+          <span class="mode-info">
+            <span class="mode-name">Classic</span>
+            <span class="mode-desc">Solo + Rush &amp; Chaos</span>
+          </span>
+        </button>
+        <button type="button" class="mode-card" data-mode="ai">
+          <span class="mode-icon">🤖</span>
+          <span class="mode-info">
+            <span class="mode-name">Vs. AI Bot</span>
+            <span class="mode-desc">Race Chill or Genius</span>
+          </span>
+        </button>
+        <button type="button" class="mode-card" data-mode="survival">
+          <span class="mode-icon">🔥</span>
+          <span class="mode-info">
+            <span class="mode-name">Survival</span>
+            <span class="mode-desc">Endless +4 bonus tries</span>
+          </span>
+        </button>
+        <button type="button" class="mode-card" data-mode="daily">
+          <span class="mode-icon">📅</span>
+          <span class="mode-info">
+            <span class="mode-name">Daily Challenge</span>
+            <span class="mode-desc" id="dailyDateSub">Global code today</span>
+          </span>
+        </button>
+        <button type="button" class="mode-card full-span" data-mode="twoPlayer">
+          <span class="mode-icon">👥</span>
+          <span class="mode-info">
+            <span class="mode-name">2-Player Pass &amp; Play</span>
+            <span class="mode-desc">Player 1 locks a hidden code, Player 2 cracks it</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="section-label">2. Mode Settings</div>
+      <div class="settings-box">
+        <!-- Classic Settings -->
+        <div id="setup-classic">
+          <div class="diff-grid" role="group" aria-label="Difficulty range">
+            <button type="button" class="opt-pill" data-level="easy">Easy<br />1–50</button>
+            <button type="button" class="opt-pill active" data-level="medium">Med<br />1–100</button>
+            <button type="button" class="opt-pill" data-level="hard">Hard<br />1–200</button>
+            <button type="button" class="opt-pill" data-level="insane">Insane<br />1–500</button>
+          </div>
+          <div class="mod-row">
+            <button id="speedToggle" class="mod-card" type="button" aria-pressed="false">
+              <span>⚡ 30s Rush</span>
+              <span id="speedStatus" class="mod-status">Off</span>
+            </button>
+            <button id="chaosToggle" class="mod-card" type="button" aria-pressed="false">
+              <span>🌀 Chaos</span>
+              <span id="chaosStatus" class="mod-status">Off</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Settings -->
+        <div id="setup-ai" class="hidden">
+          <div class="bot-grid" role="group" aria-label="AI Bot Skill">
+            <button type="button" class="opt-pill active" data-bot="chill">🤖 Chill Bot<br />Casual guesses</button>
+            <button type="button" class="opt-pill" data-bot="genius">🧠 Genius Bot<br />Binary search</button>
+          </div>
+        </div>
+
+        <!-- Survival Info -->
+        <div id="setup-survival" class="hidden">
+          <p class="info-note">
+            Start with <strong>8 tries</strong> on Vault #1 (<strong>1–50</strong>). Every vault you crack unlocks the next vault (+50 wider range) and awards <strong>+4 bonus tries</strong>. How far can you go?
+          </p>
+        </div>
+
+        <!-- Daily Info -->
+        <div id="setup-daily" class="hidden">
+          <p class="info-note">
+            Today's Vault (<strong id="dailySetupDate">Today</strong>): everyone worldwide gets the exact same secret code from <strong>1 to 100</strong> with <strong>7 tries</strong>. Copy your spoiler-free emoji grid after you finish!
+          </p>
+        </div>
+
+        <!-- 2-Player Secret Setup -->
+        <div id="setup-twoPlayer" class="hidden">
+          <p class="info-note" style="margin-bottom: 10px;">
+            <strong>Player 1:</strong> Type a hidden whole number from <strong>1 to 100</strong>, then tap <strong>Lock &amp; Start</strong> and hand your phone to Player 2.
+          </p>
+          <input
+            type="password"
+            id="secretSetupInput"
+            inputmode="numeric"
+            placeholder="Enter hidden code (1–100)"
+            aria-label="Player 1 secret number"
+            style="width: 100%;"
+          />
+          <div id="lobbyError" class="lobby-error hidden"></div>
+        </div>
+      </div>
+
+      <button id="startGameBtn" class="start-cta" type="button">🚀 Start Game</button>
+    </section>
+
+    <!-- ==================== 2. DEDICATED PLAYING INTERFACE ==================== -->
+    <section id="view-game" class="hidden">
       <div class="hero-row">
         <div id="vaultWrap" class="vault-wrap" aria-hidden="true">
           <svg class="vault-svg" viewBox="0 0 100 100">
@@ -1128,59 +1630,16 @@
         </div>
 
         <div class="hero-text">
-          <h1>Vault Breaker</h1>
+          <h2 id="gameHeading">Vault Breaker</h2>
           <p id="subtitle" class="subtitle">
             Crack the secret code between <strong>1</strong> and <strong>100</strong>.
           </p>
         </div>
       </div>
 
-      <div class="mode-bar" role="tablist" aria-label="Game mode">
-        <button type="button" class="mode-btn active" data-mode="classic" role="tab" aria-selected="true">
-          <span>Classic</span>
-          <span class="mode-sub">Solo</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="ai" role="tab" aria-selected="false">
-          <span>🤖 AI</span>
-          <span class="mode-sub">Race</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="survival" role="tab" aria-selected="false">
-          <span>🔥 Survive</span>
-          <span class="mode-sub">Endless</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="daily" role="tab" aria-selected="false">
-          <span>Daily</span>
-          <span class="mode-sub" id="dailyDateSub">Today</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="twoPlayer" role="tab" aria-selected="false">
-          <span>2-Player</span>
-          <span class="mode-sub">Pass</span>
-        </button>
-      </div>
-
-      <div id="classicOptions" class="sub-options">
-        <div class="diff-pills" role="group" aria-label="Difficulty">
-          <button type="button" class="mini-pill" data-level="easy">1–50</button>
-          <button type="button" class="mini-pill active" data-level="medium">1–100</button>
-          <button type="button" class="mini-pill" data-level="hard">1–200</button>
-          <button type="button" class="mini-pill" data-level="insane">1–500</button>
-        </div>
-        <div class="mod-toggles">
-          <button id="speedToggle" class="mod-btn" type="button" aria-pressed="false">⚡ 30s</button>
-          <button id="chaosToggle" class="mod-btn" type="button" aria-pressed="false">🌀 Chaos</button>
-        </div>
-      </div>
-
-      <div id="aiOptions" class="sub-options hidden">
-        <div class="diff-pills" role="group" aria-label="AI Bot Skill">
-          <button type="button" class="mini-pill active" data-bot="chill">🤖 Chill Bot</button>
-          <button type="button" class="mini-pill" data-bot="genius">🧠 Genius Bot</button>
-        </div>
-      </div>
-
       <div class="stats">
         <div class="stat-pill">
-          <span class="stat-label" id="triesLabel">Tries Left</span>
+          <span class="stat-label">Tries Left</span>
           <span id="triesLeft" class="stat-value">7</span>
         </div>
         <div class="stat-pill">
@@ -1197,43 +1656,26 @@
         </div>
       </div>
 
-      <div id="twoPlayerSetup" class="setup-box hidden">
-        <div class="setup-title">Player 1: Lock the Vault Code</div>
-        <div class="setup-desc">Enter a hidden whole number from 1 to 100, then hand the screen to Player 2.</div>
-        <div class="controls" style="margin-bottom: 0;">
-          <input
-            type="password"
-            id="secretSetupInput"
-            inputmode="numeric"
-            placeholder="Secret (1–100)"
-            aria-label="Player 1 secret number"
-          />
-          <button id="lockSecretBtn" class="primary-btn" type="button">Lock Secret</button>
+      <div class="slider-box">
+        <div class="slider-header">
+          <span>Dial Control</span>
+          <span id="sliderLive" class="slider-live">50</span>
         </div>
+        <input type="range" id="dialSlider" min="1" max="100" value="50" aria-label="Dial slider" />
       </div>
 
-      <div id="playArea">
-        <div class="slider-box">
-          <div class="slider-header">
-            <span>Dial Control</span>
-            <span id="sliderLive" class="slider-live">50</span>
-          </div>
-          <input type="range" id="dialSlider" min="1" max="100" value="50" aria-label="Dial slider" />
-        </div>
-
-        <div class="controls">
-          <input
-            type="number"
-            id="guessInput"
-            min="1"
-            max="100"
-            placeholder="Enter 1–100"
-            aria-label="Your guess"
-          />
-          <button id="checkBtn" class="primary-btn" type="button">Crack</button>
-          <button id="hintBtn" class="lifeline-btn" type="button" title="Spend 1 try for a math clue">💡 Hint</button>
-          <button id="sliceBtn" class="lifeline-btn slice" type="button" title="Spend 1 try to trim 25% of the Possible Zone">✂️ Trim</button>
-        </div>
+      <div class="controls">
+        <input
+          type="number"
+          id="guessInput"
+          min="1"
+          max="100"
+          placeholder="Enter 1–100"
+          aria-label="Your guess"
+        />
+        <button id="checkBtn" class="primary-btn" type="button">Crack</button>
+        <button id="hintBtn" class="lifeline-btn" type="button" title="Spend 1 try for a math clue">💡 Hint</button>
+        <button id="sliceBtn" class="lifeline-btn slice" type="button" title="Spend 1 try to trim 25% of the Possible Zone">✂️ Trim</button>
       </div>
 
       <div id="feedback" class="feedback" role="status" aria-live="polite">
@@ -1286,71 +1728,124 @@
       </div>
     </section>
 
-    <!-- PROFILE VIEW -->
+    <!-- ==================== 3. PROFILE INTERFACE ==================== -->
     <section id="view-profile" class="hidden">
-      <div class="profile-card">
-        <div class="profile-top">
-          <span id="profileRankTitle" class="profile-rank">Lv.1 · Rookie</span>
-          <span id="profileXpText" class="profile-xp">0 / 100 XP</span>
+      <div class="player-hero">
+        <div class="player-hero-top">
+          <button id="avatarBtn" class="avatar-btn" type="button" title="Change avatar" aria-label="Change avatar">
+            <span id="playerAvatar">🕵️</span>
+            <span class="avatar-edit-dot">✎</span>
+          </button>
+          <div class="player-meta">
+            <div id="nameDisplayRow" class="player-name-row">
+              <span id="playerNameText" class="player-name">Agent 001</span>
+              <button id="editNameBtn" class="icon-mini-btn" type="button">Edit</button>
+            </div>
+            <div id="nameEditRow" class="name-edit-row hidden">
+              <input id="playerNameInput" class="name-edit-input" type="text" maxlength="18" placeholder="Your gamer tag" aria-label="Player name" />
+              <button id="saveNameBtn" class="icon-mini-btn" type="button">Save</button>
+            </div>
+            <div class="player-rank-line">
+              <span id="profileRankTitle" class="rank-tag">Lv.1 · Rookie</span>
+              <span id="nextRankHint">100 XP to Lv.2</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="avatarPicker" class="avatar-picker hidden" role="group" aria-label="Choose avatar">
+          <button type="button" class="avatar-opt" data-av="🕵️">🕵️</button>
+          <button type="button" class="avatar-opt" data-av="🤖">🤖</button>
+          <button type="button" class="avatar-opt" data-av="🦊">🦊</button>
+          <button type="button" class="avatar-opt" data-av="👾">👾</button>
+          <button type="button" class="avatar-opt" data-av="👑">👑</button>
+          <button type="button" class="avatar-opt" data-av="🥷">🥷</button>
+          <button type="button" class="avatar-opt" data-av="🐉">🐉</button>
+          <button type="button" class="avatar-opt" data-av="⚡">⚡</button>
+        </div>
+
+        <div class="xp-row">
+          <span>Level Progress</span>
+          <strong id="profileXpText">0 / 100 XP</strong>
         </div>
         <div class="xp-track">
           <div id="xpFill" class="xp-fill"></div>
         </div>
       </div>
 
-      <div class="career-grid">
-        <div class="stat-pill">
-          <span class="stat-label">Played</span>
-          <span id="statPlayed" class="stat-value">0</span>
-        </div>
-        <div class="stat-pill">
+      <div class="profile-stats-wrap">
+        <div class="winrate-card">
+          <div class="winrate-ring-box">
+            <svg viewBox="0 0 76 76">
+              <circle cx="38" cy="38" r="31" fill="none" stroke="var(--border)" stroke-width="6" />
+              <circle id="winrateArc" cx="38" cy="38" r="31" fill="none" stroke="var(--accent-2)" stroke-width="6" stroke-linecap="round" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
+            </svg>
+            <span id="statWinRate" class="winrate-val">0%</span>
+          </div>
           <span class="stat-label">Win Rate</span>
-          <span id="statWinRate" class="stat-value">0%</span>
         </div>
-        <div class="stat-pill">
-          <span class="stat-label">Cracked</span>
-          <span id="statCracked" class="stat-value">0</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-label">Best Streak</span>
-          <span id="statBestStreak" class="stat-value">0</span>
+
+        <div class="career-grid-2x2">
+          <div class="stat-pill">
+            <span class="stat-label">Played</span>
+            <span id="statPlayed" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Cracked</span>
+            <span id="statCracked" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Best Streak</span>
+            <span id="statBestStreak" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Total XP</span>
+            <span id="statTotalXp" class="stat-value">0</span>
+          </div>
         </div>
       </div>
 
       <div class="profile-card">
         <div class="panel-header" style="margin-bottom: 8px;">
-          <span class="panel-title">Achievements</span>
+          <span class="panel-title">🎖️ Achievements</span>
           <span id="badgeCount" class="panel-meta">0 / 8</span>
         </div>
         <div class="badges-grid">
-          <div class="ach-badge" id="badge-sniper" title="Win in 3 tries or fewer">
-            <span class="ach-icon">🎯</span><span class="ach-name">Sniper</span>
+          <div class="ach-badge" id="badge-sniper">
+            <span class="ach-icon">🎯</span>
+            <span class="ach-text"><span class="ach-name">Sniper</span><span class="ach-desc">Win in 3 tries or fewer</span></span>
           </div>
-          <div class="ach-badge" id="badge-clutch" title="Win on your very last try">
-            <span class="ach-icon">😅</span><span class="ach-name">Clutch</span>
+          <div class="ach-badge" id="badge-clutch">
+            <span class="ach-icon">😅</span>
+            <span class="ach-text"><span class="ach-name">Clutch</span><span class="ach-desc">Win on your last try</span></span>
           </div>
-          <div class="ach-badge" id="badge-speedster" title="Win in under 10 seconds">
-            <span class="ach-icon">⚡</span><span class="ach-name">Speedster</span>
+          <div class="ach-badge" id="badge-speedster">
+            <span class="ach-icon">⚡</span>
+            <span class="ach-text"><span class="ach-name">Speedster</span><span class="ach-desc">Crack under 10 sec</span></span>
           </div>
-          <div class="ach-badge" id="badge-fire" title="Reach a 3-win streak">
-            <span class="ach-icon">🔥</span><span class="ach-name">On Fire</span>
+          <div class="ach-badge" id="badge-fire">
+            <span class="ach-icon">🔥</span>
+            <span class="ach-text"><span class="ach-name">On Fire</span><span class="ach-desc">Hit a 3-win streak</span></span>
           </div>
-          <div class="ach-badge" id="badge-botslayer" title="Beat the Genius Bot">
-            <span class="ach-icon">🤖</span><span class="ach-name">Bot Slayer</span>
+          <div class="ach-badge" id="badge-botslayer">
+            <span class="ach-icon">🤖</span>
+            <span class="ach-text"><span class="ach-name">Bot Slayer</span><span class="ach-desc">Beat the Genius Bot</span></span>
           </div>
-          <div class="ach-badge" id="badge-chaos" title="Win a round in Chaos Mode">
-            <span class="ach-icon">🌀</span><span class="ach-name">Chaos Tamer</span>
+          <div class="ach-badge" id="badge-chaos">
+            <span class="ach-icon">🌀</span>
+            <span class="ach-text"><span class="ach-name">Chaos Tamer</span><span class="ach-desc">Win in Chaos Mode</span></span>
           </div>
-          <div class="ach-badge" id="badge-survivor" title="Crack 3 vaults in one Survival run">
-            <span class="ach-icon">💀</span><span class="ach-name">Survivor</span>
+          <div class="ach-badge" id="badge-survivor">
+            <span class="ach-icon">💀</span>
+            <span class="ach-text"><span class="ach-name">Survivor</span><span class="ach-desc">Clear 3 Survival vaults</span></span>
           </div>
-          <div class="ach-badge" id="badge-grandmaster" title="Earn an S-Rank from Strategy Coach">
-            <span class="ach-icon">🧠</span><span class="ach-name">Grandmaster</span>
+          <div class="ach-badge" id="badge-grandmaster">
+            <span class="ach-icon">🧠</span>
+            <span class="ach-text"><span class="ach-name">Grandmaster</span><span class="ach-desc">Earn an S-Rank grade</span></span>
           </div>
         </div>
       </div>
 
-      <div class="profile-card" style="margin-bottom: 0;">
+      <div class="profile-card">
         <div class="panel-header" style="margin-bottom: 8px;">
           <span class="panel-title">🏆 Hall of Fame (Top 5)</span>
           <button id="clearHofBtn" class="clear-link hidden" type="button">Clear</button>
@@ -1359,14 +1854,16 @@
           <span class="history-empty">Crack your first vault to claim a Hall of Fame spot!</span>
         </div>
       </div>
+
+      <button id="shareProfileBtn" class="profile-share-btn" type="button">📤 Share My Heist Card</button>
     </section>
 
-    <!-- GUIDE VIEW -->
+    <!-- ==================== 4. GUIDE INTERFACE ==================== -->
     <section id="view-guide" class="hidden">
       <div class="guide-list">
         <div class="guide-item">
           <h3>🎮 5 Ways to Play</h3>
-          <p><strong>Classic:</strong> 4 ranges (up to 1–500) plus stackable <strong>⚡ 30s Rush</strong> and <strong>🌀 Chaos</strong> (code shifts by 1–3 on every miss). <strong>🤖 AI:</strong> Race a bot on the same code. <strong>🔥 Survive:</strong> Crack vaults back-to-back (+4 tries per clear). <strong>Daily:</strong> Same code worldwide each day. <strong>2-Player:</strong> Lock a hidden code for a friend.</p>
+          <p><strong>Classic:</strong> 4 ranges (up to 1–500) plus stackable <strong>⚡ 30s Rush</strong> and <strong>🌀 Chaos</strong> (code shifts by 1–3 on every miss). <strong>🤖 Vs. AI:</strong> Race a bot on the same code. <strong>🔥 Survival:</strong> Crack vaults back-to-back (+4 tries per clear). <strong>Daily:</strong> Same code worldwide each day. <strong>2-Player:</strong> Lock a hidden code for a friend.</p>
         </div>
         <div class="guide-item">
           <h3>💡 Tactical Lifelines (1 per Round)</h3>
@@ -1378,7 +1875,7 @@
         </div>
         <div class="guide-item">
           <h3>⌨️ Quick Controls</h3>
-          <p>Drag the <strong>Dial Control</strong> slider to spin the vault live, type any number and hit <strong>Enter</strong> to crack, and switch themes anytime in the top bar.</p>
+          <p>Drag the <strong>Dial Control</strong> slider to spin the vault live, type any number and hit <strong>Enter</strong> to crack, and tap <strong>← Menu</strong> anytime to change mode or settings.</p>
         </div>
       </div>
     </section>
@@ -1386,7 +1883,7 @@
 
   <script>
     // =========================================================================
-    // EASY CUSTOMIZATION ZONE — Tweak these values to customize your game!
+    // EASY CUSTOMIZATION ZONE
     // =========================================================================
     const SPEEDRUN_SECONDS = 30;
     const CHAOS_MAX_SHIFT = 3;
@@ -1412,8 +1909,8 @@
 
     const ARC_CIRCUMFERENCE = 276.46;
 
-    // State
-    let activeView = "play";
+    // App & Game state
+    let currentScreen = "home"; // "home" | "game" | "profile" | "guide"
     let mode = "classic";
     let currentLevel = "medium";
     let botSkill = "chill";
@@ -1424,6 +1921,7 @@
     let maxNumber = 100;
     let maxAttempts = 7;
     let secretNumber = 0;
+    let twoPlayerSecret = 0;
     let lowBound = 1;
     let highBound = 100;
     let attempts = 0;
@@ -1434,7 +1932,6 @@
     let roundWon = false;
     let waitingForBot = false;
 
-    // Survival state
     let survivalStage = 1;
     let survivalTriesLeft = 8;
 
@@ -1464,28 +1961,27 @@
       } catch (e) {}
     }
 
-    let career = storageGet("vb_career", {
-      xp: 0,
-      played: 0,
-      won: 0,
-      streak: 0,
-      bestStreak: 0
-    });
-
+    let career = storageGet("vb_career", { xp: 0, played: 0, won: 0, streak: 0, bestStreak: 0 });
+    let playerProfile = storageGet("vb_profile", { name: "Agent 001", avatar: "🕵️" });
     let badges = storageGet("vb_badges", {
-      sniper: false,
-      clutch: false,
-      speedster: false,
-      fire: false,
-      botslayer: false,
-      chaos: false,
-      survivor: false,
-      grandmaster: false
+      sniper: false, clutch: false, speedster: false, fire: false,
+      botslayer: false, chaos: false, survivor: false, grandmaster: false
     });
-
     let hallOfFame = storageGet("vb_hof", []);
 
-    // DOM elements
+    // DOM Elements
+    const homeTopLeft = document.getElementById("homeTopLeft");
+    const gameTopLeft = document.getElementById("gameTopLeft");
+    const backToLobbyBtn = document.getElementById("backToLobbyBtn");
+    const activeModePill = document.getElementById("activeModePill");
+    const lobbyNav = document.getElementById("lobbyNav");
+    const navButtons = document.querySelectorAll(".nav-btn");
+
+    const viewHome = document.getElementById("view-home");
+    const viewGame = document.getElementById("view-game");
+    const viewProfile = document.getElementById("view-profile");
+    const viewGuide = document.getElementById("view-guide");
+
     const rankChip = document.getElementById("rankChip");
     const themeBtn = document.getElementById("themeBtn");
     const themeIcon = document.getElementById("themeIcon");
@@ -1494,39 +1990,40 @@
     const muteIcon = document.getElementById("muteIcon");
     const muteText = document.getElementById("muteText");
 
-    const navButtons = document.querySelectorAll(".nav-btn");
-    const viewPlay = document.getElementById("view-play");
-    const viewProfile = document.getElementById("view-profile");
-    const viewGuide = document.getElementById("view-guide");
+    // Home Lobby DOM
+    const modeCards = document.querySelectorAll(".mode-card");
+    const setupClassic = document.getElementById("setup-classic");
+    const setupAi = document.getElementById("setup-ai");
+    const setupSurvival = document.getElementById("setup-survival");
+    const setupDaily = document.getElementById("setup-daily");
+    const setupTwoPlayer = document.getElementById("setup-twoPlayer");
+    const diffButtons = document.querySelectorAll("#setup-classic .opt-pill");
+    const botButtons = document.querySelectorAll("#setup-ai .opt-pill");
+    const speedToggle = document.getElementById("speedToggle");
+    const speedStatus = document.getElementById("speedStatus");
+    const chaosToggle = document.getElementById("chaosToggle");
+    const chaosStatus = document.getElementById("chaosStatus");
+    const dailyDateSub = document.getElementById("dailyDateSub");
+    const dailySetupDate = document.getElementById("dailySetupDate");
+    const secretSetupInput = document.getElementById("secretSetupInput");
+    const lobbyError = document.getElementById("lobbyError");
+    const startGameBtn = document.getElementById("startGameBtn");
 
+    // Playing Screen DOM
     const vaultWrap = document.getElementById("vaultWrap");
     const vaultArc = document.getElementById("vaultArc");
     const vaultNeedle = document.getElementById("vaultNeedle");
     const vaultNum = document.getElementById("vaultNum");
     const vaultStatus = document.getElementById("vaultStatus");
+    const gameHeading = document.getElementById("gameHeading");
     const subtitle = document.getElementById("subtitle");
 
-    const modeButtons = document.querySelectorAll(".mode-btn");
-    const diffButtons = document.querySelectorAll("#classicOptions .mini-pill");
-    const botButtons = document.querySelectorAll("#aiOptions .mini-pill");
-    const classicOptions = document.getElementById("classicOptions");
-    const aiOptions = document.getElementById("aiOptions");
-    const speedToggle = document.getElementById("speedToggle");
-    const chaosToggle = document.getElementById("chaosToggle");
-    const dailyDateSub = document.getElementById("dailyDateSub");
-
-    const triesLabel = document.getElementById("triesLabel");
     const triesLeftEl = document.getElementById("triesLeft");
     const timerLabel = document.getElementById("timerLabel");
     const timerValue = document.getElementById("timerValue");
     const streakLabel = document.getElementById("streakLabel");
     const streakValue = document.getElementById("streakValue");
     const bestScoreEl = document.getElementById("bestScore");
-
-    const twoPlayerSetup = document.getElementById("twoPlayerSetup");
-    const secretSetupInput = document.getElementById("secretSetupInput");
-    const lockSecretBtn = document.getElementById("lockSecretBtn");
-    const playArea = document.getElementById("playArea");
 
     const dialSlider = document.getElementById("dialSlider");
     const sliderLive = document.getElementById("sliderLive");
@@ -1551,6 +2048,21 @@
     const resetBtn = document.getElementById("resetBtn");
 
     // Profile DOM
+    const avatarBtn = document.getElementById("avatarBtn");
+    const playerAvatarEl = document.getElementById("playerAvatar");
+    const avatarPicker = document.getElementById("avatarPicker");
+    const avatarOptions = document.querySelectorAll(".avatar-opt");
+    const nameDisplayRow = document.getElementById("nameDisplayRow");
+    const playerNameText = document.getElementById("playerNameText");
+    const editNameBtn = document.getElementById("editNameBtn");
+    const nameEditRow = document.getElementById("nameEditRow");
+    const playerNameInput = document.getElementById("playerNameInput");
+    const saveNameBtn = document.getElementById("saveNameBtn");
+    const nextRankHint = document.getElementById("nextRankHint");
+    const winrateArc = document.getElementById("winrateArc");
+    const statTotalXp = document.getElementById("statTotalXp");
+    const shareProfileBtn = document.getElementById("shareProfileBtn");
+
     const profileRankTitle = document.getElementById("profileRankTitle");
     const profileXpText = document.getElementById("profileXpText");
     const xpFill = document.getElementById("xpFill");
@@ -1564,6 +2076,42 @@
 
     const confettiCanvas = document.getElementById("confettiCanvas");
     const confettiCtx = confettiCanvas.getContext("2d");
+
+    // Screen Switching
+    function showScreen(screen) {
+      currentScreen = screen;
+      const inGame = screen === "game";
+
+      homeTopLeft.classList.toggle("hidden", inGame);
+      gameTopLeft.classList.toggle("hidden", !inGame);
+      lobbyNav.classList.toggle("hidden", inGame);
+
+      viewHome.classList.toggle("hidden", screen !== "home");
+      viewGame.classList.toggle("hidden", screen !== "game");
+      viewProfile.classList.toggle("hidden", screen !== "profile");
+      viewGuide.classList.toggle("hidden", screen !== "guide");
+
+      if (!inGame) {
+        stopTimer();
+        stopConfetti();
+        navButtons.forEach(function (b) {
+          const active = b.dataset.view === screen;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+      }
+      if (screen === "profile") renderProfile();
+    }
+
+    function updateLobbySettingsPanel() {
+      setupClassic.classList.toggle("hidden", mode !== "classic");
+      setupAi.classList.toggle("hidden", mode !== "ai");
+      setupSurvival.classList.toggle("hidden", mode !== "survival");
+      setupDaily.classList.toggle("hidden", mode !== "daily");
+      setupTwoPlayer.classList.toggle("hidden", mode !== "twoPlayer");
+      lobbyError.classList.add("hidden");
+      startGameBtn.textContent = mode === "twoPlayer" ? "🔒 Lock Code & Start" : "🚀 Start Game";
+    }
 
     // Daily seed
     function getTodayKey() {
@@ -1580,7 +2128,7 @@
       return (Math.abs(hash) % 100) + 1;
     }
 
-    // Audio Engine
+    // Audio
     function ensureAudioContext() {
       if (isMuted) return null;
       if (!audioCtx) {
@@ -1609,9 +2157,8 @@
 
     function playSound(kind, closeness) {
       if (isMuted) return;
-      if (kind === "tick") {
-        playTone(1100, 0.02, "square", 0, 0.02);
-      } else if (kind === "hint") {
+      if (kind === "tick") playTone(1100, 0.02, "square", 0, 0.02);
+      else if (kind === "hint") {
         playTone(950, 0.03, "square", 0, 0.04);
         playTone(280 + Math.round((closeness || 0) * 340), 0.13, "triangle", 0.03, 0.11);
       } else if (kind === "bot") {
@@ -1623,9 +2170,8 @@
       } else if (kind === "clue") {
         playTone(440, 0.1, "sine", 0, 0.1);
         playTone(587.33, 0.15, "sine", 0.09, 0.1);
-      } else if (kind === "error") {
-        playTone(185, 0.15, "sawtooth", 0, 0.08);
-      } else if (kind === "win") {
+      } else if (kind === "error") playTone(185, 0.15, "sawtooth", 0, 0.08);
+      else if (kind === "win") {
         playTone(140, 0.09, "square", 0, 0.08);
         playTone(523.25, 0.14, "triangle", 0.06, 0.14);
         playTone(659.25, 0.14, "triangle", 0.16, 0.14);
@@ -1636,7 +2182,7 @@
       }
     }
 
-    // Vault Dial & Progress Arc
+    // Vault Dial
     function updateVaultArc(remaining, total) {
       const ratio = Math.max(0, Math.min(1, remaining / Math.max(1, total)));
       vaultArc.style.strokeDashoffset = String((ARC_CIRCUMFERENCE * (1 - ratio)).toFixed(2));
@@ -1673,10 +2219,7 @@
     }
 
     function stopConfetti() {
-      if (confettiAnimId) {
-        cancelAnimationFrame(confettiAnimId);
-        confettiAnimId = null;
-      }
+      if (confettiAnimId) { cancelAnimationFrame(confettiAnimId); confettiAnimId = null; }
       confettiParticles = [];
       confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
     }
@@ -1698,16 +2241,11 @@
           life: 1
         });
       }
-
       function animate() {
         confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
         let alive = false;
         confettiParticles.forEach(function (p) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.24;
-          p.rotation += p.vRot;
-          p.life -= 0.012;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rotation += p.vRot; p.life -= 0.012;
           if (p.life > 0) {
             alive = true;
             confettiCtx.save();
@@ -1725,7 +2263,7 @@
       confettiAnimId = requestAnimationFrame(animate);
     }
 
-    // XP & Profile rendering
+    // Profile
     function getLevelInfo(xp) {
       const level = Math.floor(xp / 100) + 1;
       const inLevel = xp % 100;
@@ -1735,17 +2273,27 @@
 
     function renderProfile() {
       const info = getLevelInfo(career.xp);
-      const chipText = `Lv.${info.level} · ${info.title}`;
+      const chipText = `${playerProfile.avatar} Lv.${info.level} · ${info.title}`;
       rankChip.textContent = chipText;
-      profileRankTitle.textContent = chipText;
+      playerAvatarEl.textContent = playerProfile.avatar;
+      playerNameText.textContent = playerProfile.name;
+      profileRankTitle.textContent = `Lv.${info.level} · ${info.title}`;
+      nextRankHint.textContent = `${100 - info.inLevel} XP to Lv.${info.level + 1}`;
       profileXpText.textContent = `${info.inLevel} / 100 XP`;
       xpFill.style.width = `${info.inLevel}%`;
 
-      statPlayed.textContent = String(career.played);
+      avatarOptions.forEach(function (opt) {
+        opt.classList.toggle("active", opt.dataset.av === playerProfile.avatar);
+      });
+
       const rate = career.played > 0 ? Math.round((career.won / career.played) * 100) : 0;
+      statPlayed.textContent = String(career.played);
       statWinRate.textContent = `${rate}%`;
       statCracked.textContent = String(career.won);
       statBestStreak.textContent = String(career.bestStreak);
+      statTotalXp.textContent = String(career.xp);
+      const winRingCirc = 194.78;
+      winrateArc.style.strokeDashoffset = String((winRingCirc * (1 - rate / 100)).toFixed(2));
 
       let unlockedCount = 0;
       Object.keys(badges).forEach(function (key) {
@@ -1763,10 +2311,12 @@
       } else {
         clearHofBtn.classList.remove("hidden");
         hofList.innerHTML = "";
+        const medals = ["🥇", "🥈", "🥉"];
         hallOfFame.slice(0, 5).forEach(function (run, idx) {
           const row = document.createElement("div");
-          row.className = "hof-row";
-          row.innerHTML = `<span><span class="hof-rank">#${idx + 1}</span><span class="hof-mode">${run.mode}</span></span><span class="hof-score">${run.summary}</span>`;
+          row.className = `hof-row${idx === 0 ? " top-1" : ""}`;
+          const rankIcon = medals[idx] || `#${idx + 1}`;
+          row.innerHTML = `<span><span class="hof-rank">${rankIcon}</span><span class="hof-mode">${run.mode}</span></span><span class="hof-score">${run.summary}</span>`;
           hofList.appendChild(row);
         });
       }
@@ -1790,14 +2340,8 @@
 
     // Timer
     function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      if (botTimeout) {
-        clearTimeout(botTimeout);
-        botTimeout = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (botTimeout) { clearTimeout(botTimeout); botTimeout = null; }
     }
 
     function startTimerIfNeeded() {
@@ -1838,27 +2382,17 @@
       const span = high - low;
       if (span <= 1) return 100;
       const mid = (low + high) / 2;
-      const dist = Math.abs(guess - mid);
-      return Math.max(0, Math.round((1 - dist / (span / 2)) * 100));
+      return Math.max(0, Math.round((1 - Math.abs(guess - mid) / (span / 2)) * 100));
     }
 
     function showStrategyCoach() {
       if (strategyScores.length === 0) return null;
-      const avg = Math.round(
-        strategyScores.reduce(function (s, v) { return s + v; }, 0) / strategyScores.length
-      );
+      const avg = Math.round(strategyScores.reduce(function (s, v) { return s + v; }, 0) / strategyScores.length);
       let rank = "C";
-      let tip = "Aim closer to the middle of the Possible Zone to eliminate half the numbers each turn.";
-      if (avg >= 85) {
-        rank = "S";
-        tip = "Textbook binary search! You sliced the Possible Zone right down the middle.";
-      } else if (avg >= 70) {
-        rank = "A";
-        tip = "Sharp strategy! Most guesses stayed close to the optimal midpoint.";
-      } else if (avg >= 50) {
-        rank = "B";
-        tip = "Good instincts—centering your guesses a bit more will save 1–2 tries.";
-      }
+      let tip = "Aim closer to the middle of the Possible Zone to cut the remaining numbers in half.";
+      if (avg >= 85) { rank = "S"; tip = "Textbook binary search! You sliced the Possible Zone right down the middle."; }
+      else if (avg >= 70) { rank = "A"; tip = "Sharp strategy! Most guesses stayed close to the optimal midpoint."; }
+      else if (avg >= 50) { rank = "B"; tip = "Good instincts—centering your guesses a bit more will save 1–2 tries."; }
       coachRank.textContent = rank;
       coachTitle.textContent = `Strategy Coach · ${avg}% Efficiency`;
       coachTip.textContent = tip;
@@ -1866,7 +2400,7 @@
       return rank;
     }
 
-    // Meters & Slider sync
+    // Meters
     function syncSliderBounds() {
       dialSlider.min = String(lowBound);
       dialSlider.max = String(highBound);
@@ -1890,16 +2424,11 @@
       const distance = Math.abs(guess - secretNumber);
       const closeness = Math.max(0, 1 - distance / maxNumber);
       const percent = Math.max(8, Math.round(closeness * 100));
-
-      let label = "Freezing";
-      let color = "#38bdf8";
-      let emoji = "❄️";
-
+      let label = "Freezing", color = "#38bdf8", emoji = "❄️";
       if (distance === 0) { label = "Spot On!"; color = "#10b981"; emoji = "🟩"; }
       else if (closeness >= 0.92) { label = "Scorching!"; color = "#f97316"; emoji = "🔥"; }
       else if (closeness >= 0.8) { label = "Warm"; color = "#f59e0b"; emoji = "🟨"; }
       else if (closeness >= 0.6) { label = "Cool"; color = "#60a5fa"; emoji = "🟦"; }
-
       meterFill.style.width = `${distance === 0 ? 100 : percent}%`;
       meterFill.style.backgroundColor = color;
       meterLabel.textContent = label;
@@ -1956,29 +2485,24 @@
       if (mode === "daily") return `Daily ${getTodayKey().slice(5)}`;
       if (mode === "twoPlayer") return "2-Player";
       if (mode === "ai") return `Vs. ${botSkill === "genius" ? "Genius" : "Chill"} AI`;
-      if (mode === "survival") return `Survival (Vault #${survivalStage})`;
-      const mods = [speedrunEnabled ? "Rush" : "", chaosEnabled ? "Chaos" : ""].filter(Boolean).join(" ");
-      return `${DIFFICULTIES[currentLevel].label}${mods ? " " + mods : ""}`;
+      if (mode === "survival") return `Survival · #${survivalStage}`;
+      const mods = [speedrunEnabled ? "⚡" : "", chaosEnabled ? "🌀" : ""].filter(Boolean).join("");
+      return `${DIFFICULTIES[currentLevel].label} 1–${DIFFICULTIES[currentLevel].max}${mods ? " " + mods : ""}`;
     }
 
     function updateBestDisplay() {
       const best = storageGet(getBestKey(), null);
-      if (mode === "survival") {
-        bestScoreEl.textContent = best !== null ? `${best}v` : "—";
-      } else {
-        bestScoreEl.textContent = best !== null ? `${best}` : "—";
-      }
+      bestScoreEl.textContent = mode === "survival"
+        ? (best !== null ? `${best}v` : "—")
+        : (best !== null ? `${best}` : "—");
     }
 
     // Lifelines
     function spendLifelineTry() {
       startTimerIfNeeded();
       lifelineUsed = true;
-      if (mode === "survival") {
-        survivalTriesLeft -= 1;
-      } else {
-        attempts += 1;
-      }
+      if (mode === "survival") survivalTriesLeft -= 1;
+      else attempts += 1;
       const rem = getRemainingTries();
       triesLeftEl.textContent = String(rem);
       updateVaultArc(rem, mode === "survival" ? 12 : maxAttempts);
@@ -1990,13 +2514,11 @@
     function useSmartHint() {
       if (hintBtn.disabled) return;
       spendLifelineTry();
-
       const parity = secretNumber % 2 === 0 ? "even" : "odd";
       const digitSum = String(secretNumber).split("").reduce(function (s, d) { return s + Number(d); }, 0);
       let extraClue = `digits sum to ${digitSum}`;
       if (secretNumber % 5 === 0) extraClue = "a multiple of 5";
       else if (secretNumber % 3 === 0) extraClue = "a multiple of 3";
-
       feedback.textContent = `💡 Hint (-1 try): The code is ${parity} and ${extraClue}.`;
       feedback.className = "feedback clue";
       playSound("clue");
@@ -2006,9 +2528,7 @@
     function useTrimZone() {
       if (sliceBtn.disabled) return;
       spendLifelineTry();
-
-      const span = highBound - lowBound;
-      const trim = Math.max(2, Math.floor(span * 0.25));
+      const trim = Math.max(2, Math.floor((highBound - lowBound) * 0.25));
       if (secretNumber - lowBound > highBound - secretNumber) {
         lowBound = Math.min(secretNumber - 1, lowBound + trim);
       } else {
@@ -2021,7 +2541,26 @@
       guessInput.focus();
     }
 
-    // Start or reset game
+    // Launch into the Playing Interface
+    function launchGameFromLobby() {
+      if (mode === "twoPlayer") {
+        const val = Number(secretSetupInput.value);
+        if (!secretSetupInput.value.trim() || !Number.isInteger(val) || val < 1 || val > 100) {
+          lobbyError.textContent = "Player 1: please enter a whole number between 1 and 100.";
+          lobbyError.classList.remove("hidden");
+          playSound("error");
+          secretSetupInput.focus();
+          return;
+        }
+        twoPlayerSecret = val;
+        secretSetupInput.value = "";
+        lobbyError.classList.add("hidden");
+      }
+      showScreen("game");
+      startNewGame(false);
+    }
+
+    // Start / Reset round inside the Playing Interface
     function startNewGame(keepSurvivalRun) {
       stopTimer();
       stopConfetti();
@@ -2045,12 +2584,9 @@
       shareBtn.textContent = "Copy Result";
       coachCard.classList.add("hidden");
       resetBtn.classList.remove("highlight");
-      resetBtn.textContent = "Play Again";
+      resetBtn.textContent = mode === "twoPlayer" ? "New 2P Code" : "Play Again";
       triesLeftEl.classList.remove("warning");
       timerValue.classList.remove("warning");
-
-      classicOptions.classList.toggle("hidden", mode !== "classic");
-      aiOptions.classList.toggle("hidden", mode !== "ai");
       streakLabel.textContent = mode === "survival" ? "Vaults" : "Streak";
 
       if (mode === "classic") {
@@ -2058,44 +2594,39 @@
         maxNumber = cfg.max;
         maxAttempts = cfg.maxAttempts;
         secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+        gameHeading.textContent = "Classic Heist";
         const mods = [];
         if (speedrunEnabled) mods.push(`<strong>${SPEEDRUN_SECONDS}s</strong>`);
         if (chaosEnabled) mods.push("<strong>Chaos</strong>");
-        subtitle.innerHTML = `Crack the vault code between <strong>1</strong> and <strong>${maxNumber}</strong>${mods.length ? " (" + mods.join(" + ") + ")" : ""}.`;
-        twoPlayerSetup.classList.add("hidden");
-        playArea.classList.remove("hidden");
+        subtitle.innerHTML = `Crack the code between <strong>1</strong> and <strong>${maxNumber}</strong>${mods.length ? " (" + mods.join(" + ") + ")" : ""}.`;
       } else if (mode === "ai") {
         maxNumber = 100;
         maxAttempts = 7;
         secretNumber = Math.floor(Math.random() * 100) + 1;
-        subtitle.innerHTML = `Race the <strong>${botSkill === "genius" ? "Genius" : "Chill"} Bot</strong> to crack the <strong>1–100</strong> vault first!`;
-        twoPlayerSetup.classList.add("hidden");
-        playArea.classList.remove("hidden");
+        gameHeading.textContent = `Vs. ${botSkill === "genius" ? "Genius" : "Chill"} Bot`;
+        subtitle.innerHTML = "Race the AI to crack the same <strong>1–100</strong> vault first!";
       } else if (mode === "survival") {
         maxNumber = 50 + (survivalStage - 1) * 50;
         maxAttempts = survivalTriesLeft;
         secretNumber = Math.floor(Math.random() * maxNumber) + 1;
-        subtitle.innerHTML = `<strong>Survival Vault #${survivalStage}</strong> (1–${maxNumber}): crack it to earn <strong>+4 bonus tries</strong>!`;
-        twoPlayerSetup.classList.add("hidden");
-        playArea.classList.remove("hidden");
+        gameHeading.textContent = `Survival · Vault #${survivalStage}`;
+        subtitle.innerHTML = `Range <strong>1–${maxNumber}</strong> · Crack it to earn <strong>+4 bonus tries</strong>!`;
       } else if (mode === "daily") {
         const today = getTodayKey();
-        dailyDateSub.textContent = today.slice(5);
         maxNumber = 100;
         maxAttempts = 7;
         secretNumber = getDailySecret(today);
-        subtitle.innerHTML = `Daily Challenge (<strong>${today}</strong>): same <strong>1–100</strong> code worldwide!`;
-        twoPlayerSetup.classList.add("hidden");
-        playArea.classList.remove("hidden");
+        gameHeading.textContent = "Daily Vault";
+        subtitle.innerHTML = `Global code for <strong>${today}</strong> (<strong>1–100</strong>).`;
       } else {
         maxNumber = 100;
         maxAttempts = 7;
-        secretNumber = 0;
-        subtitle.innerHTML = "<strong>2-Player Pass &amp; Play:</strong> Player 1 locks the code (1–100), Player 2 cracks it!";
-        twoPlayerSetup.classList.remove("hidden");
-        playArea.classList.add("hidden");
-        secretSetupInput.value = "";
+        secretNumber = twoPlayerSecret;
+        gameHeading.textContent = "2-Player Challenge";
+        subtitle.innerHTML = "Player 2: crack Player 1's hidden <strong>1–100</strong> vault code!";
       }
+
+      activeModePill.textContent = getModeLabel();
 
       lowBound = 1;
       highBound = maxNumber;
@@ -2117,16 +2648,13 @@
       resetVaultDial();
       updateVaultArc(rem, mode === "survival" ? Math.max(rem, 10) : maxAttempts);
       renderHistory();
-      renderProfile();
       updateLifelines();
 
       feedback.textContent = mode === "twoPlayer"
-        ? "Player 1: lock in your secret code above."
+        ? "Code locked! Player 2, slide the dial or enter your first guess."
         : "Slide the dial or type a number to start cracking!";
       feedback.className = "feedback";
-
-      if (mode === "twoPlayer") secretSetupInput.focus();
-      else guessInput.focus();
+      guessInput.focus();
     }
 
     function endRoundUI() {
@@ -2141,26 +2669,7 @@
       shareBtn.classList.remove("hidden");
     }
 
-    function lockPlayerOneSecret() {
-      const val = Number(secretSetupInput.value);
-      if (!secretSetupInput.value.trim() || !Number.isInteger(val) || val < 1 || val > 100) {
-        feedback.textContent = "Player 1: enter a whole number between 1 and 100.";
-        feedback.className = "feedback error";
-        playSound("error");
-        return;
-      }
-      secretNumber = val;
-      secretSetupInput.value = "";
-      twoPlayerSetup.classList.add("hidden");
-      playArea.classList.remove("hidden");
-      feedback.textContent = "Vault locked! Hand the screen to Player 2 to crack it.";
-      feedback.className = "feedback";
-      playSound("hint", 0.5);
-      updateLifelines();
-      guessInput.focus();
-    }
-
-    // AI Bot turn
+    // AI Bot Turn
     function runBotTurn() {
       if (roundOver) return;
       waitingForBot = true;
@@ -2191,17 +2700,13 @@
           roundOver = true;
           roundWon = false;
           guesses.push({ value: botGuess, status: "correct", emoji: "🤖", by: "bot" });
-          lowBound = secretNumber;
-          highBound = secretNumber;
+          lowBound = secretNumber; highBound = secretNumber;
           updateRangeBar();
           spinVaultDial(secretNumber, "BOT WON", false);
-
-          career.played += 1;
-          career.streak = 0;
+          career.played += 1; career.streak = 0;
           storageSet("vb_career", career);
           renderProfile();
           streakValue.textContent = "0";
-
           feedback.textContent = `🤖 Bot cracked the vault (${secretNumber}) first!`;
           feedback.className = "feedback error";
           playSound("lose");
@@ -2216,10 +2721,8 @@
           updateRangeBar();
           spinVaultDial(botGuess, "BOT MISS", false);
           playSound("bot");
-
           feedback.textContent = `🤖 Bot dialed ${botGuess} (${dir === "low" ? "too low" : "too high"}). Your turn!`;
           feedback.className = "feedback clue";
-
           waitingForBot = false;
           guessInput.disabled = false;
           dialSlider.disabled = false;
@@ -2268,8 +2771,7 @@
         roundOver = true;
         roundWon = true;
         if (roundStartTime) elapsedSeconds = (performance.now() - roundStartTime) / 1000;
-        lowBound = secretNumber;
-        highBound = secretNumber;
+        lowBound = secretNumber; highBound = secretNumber;
         updateRangeBar();
         spinVaultDial(secretNumber, "OPEN!", true);
         guesses.push({ value: guess, status: "correct", emoji: prox.emoji, by: "player" });
@@ -2281,14 +2783,10 @@
         if (mode === "classic" && speedrunEnabled) xpGain += 15;
         if (mode === "ai" && botSkill === "genius") xpGain += 25;
 
-        career.played += 1;
-        career.won += 1;
-        career.xp += xpGain;
-        career.streak += 1;
+        career.played += 1; career.won += 1; career.xp += xpGain; career.streak += 1;
         if (career.streak > career.bestStreak) career.bestStreak = career.streak;
         storageSet("vb_career", career);
 
-        // Badges
         const newly = [];
         if (attempts <= 3 && !badges.sniper) { badges.sniper = true; newly.push("Sniper"); }
         if (remaining === 0 && !badges.clutch) { badges.clutch = true; newly.push("Clutch"); }
@@ -2306,7 +2804,7 @@
           survivalTriesLeft += 4;
           streakValue.textContent = String(survivalStage);
           updateBestDisplay();
-          recordHallOfFame(`Survival`, attempts, elapsedSeconds, `Vault #${survivalStage} · ${elapsedSeconds.toFixed(1)}s`);
+          recordHallOfFame("Survival", attempts, elapsedSeconds, `Vault #${survivalStage} · ${elapsedSeconds.toFixed(1)}s`);
           feedback.textContent = `🔓 Vault #${survivalStage} cracked! +4 bonus tries (+${xpGain} XP).${newly.length ? " Unlocked: " + newly.join(", ") + "!" : ""}`;
           feedback.className = "feedback win";
           playSound("win");
@@ -2341,12 +2839,10 @@
         updateRangeBar();
         spinVaultDial(secretNumber, "FAILED", false);
 
-        career.played += 1;
-        career.streak = 0;
+        career.played += 1; career.streak = 0;
         storageSet("vb_career", career);
         renderProfile();
         streakValue.textContent = mode === "survival" ? String(survivalStage - 1) : "0";
-
         feedback.textContent = mode === "survival"
           ? `Survival over at Vault #${survivalStage}! The code was ${secretNumber}.`
           : `Out of tries! The vault code was ${secretNumber}.`;
@@ -2381,7 +2877,6 @@
         feedback.className = "feedback hint";
         renderHistory();
         updateLifelines();
-
         if (mode === "ai") runBotTurn();
       }
 
@@ -2393,16 +2888,12 @@
       const scoreStr = roundWon ? `${attempts}/${maxAttempts}` : `X/${maxAttempts}`;
       const emojis = guesses.map(function (g) { return g.emoji; }).join("");
       const text = `Vault Breaker (${getModeLabel()}) — ${scoreStr} in ${elapsedSeconds.toFixed(1)}s\n${emojis}`;
-
       function markCopied() {
         shareBtn.textContent = "Copied!";
         setTimeout(function () { shareBtn.textContent = "Copy Result"; }, 1800);
       }
-
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(function () {
-          fallbackCopy(text, markCopied);
-        });
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () { fallbackCopy(text, markCopied); });
       } else {
         fallbackCopy(text, markCopied);
       }
@@ -2410,67 +2901,43 @@
 
     function fallbackCopy(text, onDone) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
       onDone();
     }
 
-    // Event Listeners
+    // ==================== EVENT LISTENERS ====================
     navButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        activeView = btn.dataset.view;
-        navButtons.forEach(function (b) {
-          const on = b.dataset.view === activeView;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", String(on));
-        });
-        viewPlay.classList.toggle("hidden", activeView !== "play");
-        viewProfile.classList.toggle("hidden", activeView !== "profile");
-        viewGuide.classList.toggle("hidden", activeView !== "guide");
-        if (activeView === "profile") renderProfile();
+        showScreen(btn.dataset.view);
       });
     });
 
-    modeButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const nextMode = btn.dataset.mode;
-        if (nextMode === mode) return;
-        mode = nextMode;
-        modeButtons.forEach(function (b) {
-          const active = b.dataset.mode === mode;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        startNewGame(false);
+    backToLobbyBtn.addEventListener("click", function () {
+      showScreen("home");
+    });
+
+    modeCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        mode = card.dataset.mode;
+        modeCards.forEach(function (c) { c.classList.toggle("active", c.dataset.mode === mode); });
+        updateLobbySettingsPanel();
       });
     });
 
     diffButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const selected = btn.dataset.level;
-        if (selected === currentLevel) return;
-        currentLevel = selected;
-        diffButtons.forEach(function (b) {
-          b.classList.toggle("active", b.dataset.level === currentLevel);
-        });
-        startNewGame(false);
+        currentLevel = btn.dataset.level;
+        diffButtons.forEach(function (b) { b.classList.toggle("active", b.dataset.level === currentLevel); });
       });
     });
 
     botButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const selected = btn.dataset.bot;
-        if (selected === botSkill) return;
-        botSkill = selected;
-        botButtons.forEach(function (b) {
-          b.classList.toggle("active", b.dataset.bot === botSkill);
-        });
-        startNewGame(false);
+        botSkill = btn.dataset.bot;
+        botButtons.forEach(function (b) { b.classList.toggle("active", b.dataset.bot === botSkill); });
       });
     });
 
@@ -2478,14 +2945,19 @@
       speedrunEnabled = !speedrunEnabled;
       speedToggle.classList.toggle("rush-on", speedrunEnabled);
       speedToggle.setAttribute("aria-pressed", String(speedrunEnabled));
-      startNewGame(false);
+      speedStatus.textContent = speedrunEnabled ? "On" : "Off";
     });
 
     chaosToggle.addEventListener("click", function () {
       chaosEnabled = !chaosEnabled;
       chaosToggle.classList.toggle("chaos-on", chaosEnabled);
       chaosToggle.setAttribute("aria-pressed", String(chaosEnabled));
-      startNewGame(false);
+      chaosStatus.textContent = chaosEnabled ? "On" : "Off";
+    });
+
+    startGameBtn.addEventListener("click", launchGameFromLobby);
+    secretSetupInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") launchGameFromLobby();
     });
 
     dialSlider.addEventListener("input", function () {
@@ -2495,9 +2967,7 @@
       spinVaultDial(val, null, false);
     });
 
-    dialSlider.addEventListener("change", function () {
-      playSound("tick");
-    });
+    dialSlider.addEventListener("change", function () { playSound("tick"); });
 
     themeBtn.addEventListener("click", function () {
       themeIndex = (themeIndex + 1) % THEMES.length;
@@ -2520,9 +2990,59 @@
       renderProfile();
     });
 
-    lockSecretBtn.addEventListener("click", lockPlayerOneSecret);
-    secretSetupInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") lockPlayerOneSecret();
+    avatarBtn.addEventListener("click", function () {
+      avatarPicker.classList.toggle("hidden");
+    });
+
+    avatarOptions.forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        playerProfile.avatar = opt.dataset.av;
+        storageSet("vb_profile", playerProfile);
+        avatarPicker.classList.add("hidden");
+        playSound("tick");
+        renderProfile();
+      });
+    });
+
+    editNameBtn.addEventListener("click", function () {
+      playerNameInput.value = playerProfile.name;
+      nameDisplayRow.classList.add("hidden");
+      nameEditRow.classList.remove("hidden");
+      playerNameInput.focus();
+    });
+
+    function savePlayerName() {
+      const cleaned = playerNameInput.value.trim();
+      if (cleaned) {
+        playerProfile.name = cleaned.slice(0, 18);
+        storageSet("vb_profile", playerProfile);
+      }
+      nameEditRow.classList.add("hidden");
+      nameDisplayRow.classList.remove("hidden");
+      renderProfile();
+    }
+
+    saveNameBtn.addEventListener("click", savePlayerName);
+    playerNameInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") savePlayerName();
+    });
+
+    shareProfileBtn.addEventListener("click", function () {
+      const info = getLevelInfo(career.xp);
+      const rate = career.played > 0 ? Math.round((career.won / career.played) * 100) : 0;
+      const unlocked = Object.keys(badges).filter(function (k) { return badges[k]; }).length;
+      const text = `${playerProfile.avatar} ${playerProfile.name} — Vault Breaker
+Lv.${info.level} ${info.title} (${career.xp} XP)
+Vaults Cracked: ${career.won} · Win Rate: ${rate}% · Best Streak: ${career.bestStreak} · Badges: ${unlocked}/8`;
+      function markCopied() {
+        shareProfileBtn.textContent = "✅ Heist Card Copied!";
+        setTimeout(function () { shareProfileBtn.textContent = "📤 Share My Heist Card"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () { fallbackCopy(text, markCopied); });
+      } else {
+        fallbackCopy(text, markCopied);
+      }
     });
 
     checkBtn.addEventListener("click", checkGuess);
@@ -2534,7 +3054,9 @@
 
     shareBtn.addEventListener("click", copyResult);
     resetBtn.addEventListener("click", function () {
-      if (mode === "survival" && roundWon) {
+      if (mode === "twoPlayer") {
+        showScreen("home");
+      } else if (mode === "survival" && roundWon) {
         survivalStage += 1;
         startNewGame(true);
       } else {
@@ -2545,13 +3067,18 @@
     window.addEventListener("resize", resizeConfettiCanvas);
     window.addEventListener("load", function () {
       resizeConfettiCanvas();
-      dailyDateSub.textContent = getTodayKey().slice(5);
-      startNewGame(false);
+      const today = getTodayKey();
+      dailyDateSub.textContent = `Code for ${today.slice(5)}`;
+      dailySetupDate.textContent = today;
+      renderProfile();
+      updateLobbySettingsPanel();
+      showScreen("home");
     });
-
+  </script>
+  <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>

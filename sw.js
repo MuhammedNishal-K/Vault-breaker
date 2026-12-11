@@ -1,4 +1,4 @@
-const CACHE_NAME = "vault-breaker-v1";
+const CACHE_NAME = "vault-breaker-v4";
 const ASSETS = [
   "./",
   "./index.html",
